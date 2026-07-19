@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MediVault — Healthcare Data Platform</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">＋</span>
+      <span class="brand-name">MediVault</span>
+    </div>
+    <div id="session-info" class="session-info hidden">
+      <span id="session-user"></span>
+      <button id="logout-btn" class="btn-ghost">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- AUTH VIEW -->
+    <section id="auth-view" class="auth-view">
+      <div class="auth-card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="login">Sign in</button>
+          <button class="tab-btn" data-tab="register">Register</button>
+        </div>
+
+        <form id="login-form" class="tab-panel active">
+          <label>Email
+            <input type="email" id="login-email" required placeholder="you@clinic.org" />
+          </label>
+          <label>Password
+            <input type="password" id="login-password" required placeholder="••••••••" />
+          </label>
+          <button type="submit" class="btn-primary">Sign in</button>
+          <p class="form-msg" id="login-msg"></p>
+        </form>
+
+        <form id="register-form" class="tab-panel">
+          <label>Full name
+            <input type="text" id="reg-name" required placeholder="Dr. Ada Osei" />
+          </label>
+          <label>Email
+            <input type="email" id="reg-email" required placeholder="you@clinic.org" />
+          </label>
+          <label>Password
+            <input type="password" id="reg-password" required placeholder="At least 8 characters" />
+          </label>
+          <label>Role
+            <select id="reg-role">
+              <option value="doctor">Doctor</option>
+              <option value="nurse">Nurse</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <button type="submit" class="btn-primary">Create account</button>
+          <p class="form-msg" id="register-msg"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboard-view" class="dashboard-view hidden">
+      <div class="panel panel-list">
+        <div class="panel-header">
+          <h2>Patients</h2>
+          <button id="new-patient-btn" class="btn-primary btn-small">+ New patient</button>
+        </div>
+        <ul id="patient-list" class="patient-list"></ul>
+      </div>
+
+      <div class="panel panel-detail" id="detail-panel">
+        <div class="empty-state">
+          <p>Select a patient to view their record, or add a new patient to get started.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- New patient modal -->
+  <div id="patient-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>New patient</h3>
+      <form id="patient-form">
+        <label>Full name
+          <input type="text" id="p-name" required />
+        </label>
+        <label>Date of birth
+          <input type="date" id="p-dob" required />
+        </label>
+        <label>Gender
+          <select id="p-gender">
+            <option value="">Not specified</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Contact number
+          <input type="tel" id="p-contact" />
+        </label>
+        <label>Blood group
+          <input type="text" id="p-blood" placeholder="e.g. O+" />
+        </label>
+        <label>Address
+          <input type="text" id="p-address" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal-btn" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-primary">Save patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
